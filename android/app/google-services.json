@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "502031700955",
+    "project_id": "superheroes-talent-solutions",
+    "storage_bucket": "superheroes-talent-solutions.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:502031700955:android:8d06e52c1beeb3f2ea8dfe",
+        "android_client_info": {
+          "package_name": "com.example.superheros"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBYQ6fP-PUWL-gUD4xUT7IVCRwKPLB4vTc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

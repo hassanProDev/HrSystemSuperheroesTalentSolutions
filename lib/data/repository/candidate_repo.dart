@@ -1,0 +1,4 @@
+// class CandidateRepo {
+//   getCandidate();
+//   getAllCandidates();
+// }
