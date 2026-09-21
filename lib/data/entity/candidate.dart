@@ -1,4 +1,5 @@
 class Candidate {
+  String recruiterId;
   String? docId;
   String name; // Quadruple name
   String phone; // Phone number
@@ -12,6 +13,7 @@ class Candidate {
   int? age; // Age
   DateTime birth; // Date of birth
   Candidate({
+    required this.recruiterId,
     this.note,
     required this.nationalId,
     this.docId,

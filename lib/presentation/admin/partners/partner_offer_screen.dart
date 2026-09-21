@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:superheros/business/job_offer/job_offer_cubit.dart';
 import 'package:superheros/core/app_font.dart';
 import 'package:superheros/core/app_string.dart';
 import 'package:superheros/core/color_manager.dart';
@@ -14,58 +16,95 @@ class PartnerOfferScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(AppString.offer)),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 30.w),
-        child: Column(
-          children: [
-            SizedBox(height: 32.h),
-            GlobalSearch(),
-            SizedBox(height: 32.h),
-            GlobalGridview(widgets: offers),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () {
-          Navigator.pushNamed(context, RouteManager.addDescription);
-        },
-        child: Icon(Icons.add, color: Colors.white),
-      ),
-      drawer: Drawer(
-        child: Column(
-          children: [
-            SizedBox(height: 62.h),
-            Text(AppString.status, style: AppFont.grey22),
-            SizedBox(height: 20.h),
-            GlobalDrawerBtn(
-              text: AppString.active,
-              onPressed: () {
-                Navigator.pop(context);
-                showDatePicker(
-                  context: context,
-                  firstDate: DateTime.now().add(Duration(days: -7)),
-                  lastDate: DateTime.now().add(Duration(days: 730)),
+    final cubit =context.read<JobOfferCubit>();
+    cubit.getAllOffers();
+    return BlocListener<JobOfferCubit, JobOfferState>(
+      listener: (context, state) {
+        // TODO: implement listener
+      },
+      child: Scaffold(
+        appBar: AppBar(title: Text(AppString.offer)),
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 30.w),
+          child: BlocBuilder<JobOfferCubit, JobOfferState>(
+            builder: (context, state) {
+              if (state is GetAllJobOfferLoading) {
+                return CircularProgressIndicator();
+              }
+              if (state is GetAllJobOfferSuccess) {
+                return Column(
+                  children: [
+                    SizedBox(height: 32.h),
+                    GlobalSearch(
+                      onChanged: (v){
+                        cubit.searchOffer(v);
+                      },
+                    ),
+                    SizedBox(height: 32.h),
+                    Expanded(
+                      child: GridView.builder(
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                          crossAxisSpacing: 36.w,
+                          mainAxisSpacing: 18.h,
+                        ),
+                        itemCount: state.allJobOffers.length,
+                        itemBuilder: (context, index) =>
+                            HomeItem(
+                              title: state.allJobOffers[index].name,
+                              onTap: (context) {
+                                cubit.selectOffer(state.allJobOffers[index]);
+                              },
+                            ),
+                      ),
+                    ),
+                  ],
                 );
-              },
-              color: ColorManager.activeGreenColor,
-            ),
-            GlobalDrawerBtn(
-              text: AppString.onHold,
-              onPressed: () {},
-              color: ColorManager.redColor,
-            ),
-            SizedBox(height: 62.h),
-            Text(AppString.setting, style: AppFont.grey22),
-            SizedBox(height: 20.h),
-            GlobalDrawerBtn(text: AppString.update, onPressed: () {}),
-            GlobalDrawerBtn(
-              text: AppString.delete,
-              onPressed: () {},
-              color: ColorManager.redColor,
-            ),
-          ],
+              }
+              return SizedBox();
+            },
+          ),
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: () {
+            Navigator.pushNamed(context, RouteManager.addDescription);
+          },
+          child: Icon(Icons.add, color: Colors.white),
+        ),
+        drawer: Drawer(
+          child: Column(
+            children: [
+              SizedBox(height: 62.h),
+              Text(AppString.status, style: AppFont.grey22),
+              SizedBox(height: 20.h),
+              GlobalDrawerBtn(
+                text: AppString.active,
+                onPressed: () {
+                  Navigator.pop(context);
+                  showDatePicker(
+                    context: context,
+                    firstDate: DateTime.now().add(Duration(days: -7)),
+                    lastDate: DateTime.now().add(Duration(days: 730)),
+                  );
+                },
+                color: ColorManager.activeGreenColor,
+              ),
+              GlobalDrawerBtn(
+                text: AppString.onHold,
+                onPressed: () {},
+                color: ColorManager.redColor,
+              ),
+              SizedBox(height: 62.h),
+              Text(AppString.setting, style: AppFont.grey22),
+              SizedBox(height: 20.h),
+              GlobalDrawerBtn(text: AppString.update, onPressed: () {}),
+              GlobalDrawerBtn(
+                text: AppString.delete,
+                onPressed: () {},
+                color: ColorManager.redColor,
+              ),
+            ],
+          ),
         ),
       ),
     );

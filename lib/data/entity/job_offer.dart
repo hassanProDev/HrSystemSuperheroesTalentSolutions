@@ -1,4 +1,5 @@
 class JobOffer {
+  String? creatorId;
   String name;
   String language;
   String description;
@@ -18,6 +19,7 @@ class JobOffer {
 
 
   JobOffer({
+    this.creatorId,
     required this.location,
     required this.experience,
     required this.holdDate,

@@ -2,6 +2,8 @@ import 'package:superheros/data/entity/schedule.dart';
 
 class ScheduleModel extends Schedule {
   /// json key
+
+  static const String ownerIdKey = "ownerIdKey";
   static const String offerKey = "offerKey";
   static const String hasExpKey = "hasExpKey";
   static const String recruiterKey = "recruiterKey";

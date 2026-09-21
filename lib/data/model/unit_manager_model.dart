@@ -11,10 +11,13 @@ class UnitManagerModel extends UnitManger {
   static const String passwordKey = "passwordKey";
   static const String leadersKey = "leadersKey";
   static const String docIdKey = "docIdKey";
+  static const String uidKey = "uidKey";
+
 
   ///
   /// ------------------
   UnitManagerModel({
+    super.uid,
     required super.phone,
     required super.name,
     required super.mail,
@@ -26,6 +29,7 @@ class UnitManagerModel extends UnitManger {
 
   UnitManagerModel.fromJson(Map<String, dynamic> json)
     : this(
+    uid: json[uidKey],
         phone: json[phoneKey],
         name: json[nameKey],
         mail: json[mailKey],
@@ -37,6 +41,7 @@ class UnitManagerModel extends UnitManger {
 
   Map<String,dynamic>toJson(){
     return {
+      uidKey:uid,
       phoneKey:phone,
       nameKey:name,
       mailKey:mail,

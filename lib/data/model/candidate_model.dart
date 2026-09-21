@@ -4,6 +4,7 @@ class CandidateModel extends Candidate {
   /// json key
   ///
   static const String noteKey = "noteKey";
+  static const String recruiterIdKey = "recruiterIdKey";
   static const String docIdKey = "docIdKey";
   static const String ageKey = "ageKey";
   static const String phoneKey = "phoneKey";
@@ -19,6 +20,7 @@ class CandidateModel extends Candidate {
   ///
   /// -------------
   CandidateModel({
+    required super.recruiterId,
     required super.nationalId,
     required super.birth,
     required super.faculty,
@@ -35,6 +37,7 @@ class CandidateModel extends Candidate {
 
   CandidateModel.fromJson(Map<String, dynamic> json)
     : this(
+    recruiterId: json[recruiterIdKey],
         nationalId: json[nationalIdKey],
         birth: json[birthKey],
         faculty: json[facultyKey],
@@ -51,6 +54,7 @@ class CandidateModel extends Candidate {
 
   Map<String, dynamic> toJson() {
     return {
+      recruiterIdKey:recruiterId,
       nationalIdKey: nationalId,
       birthKey: birth,
       facultyKey: faculty,

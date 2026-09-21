@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:superheros/business/recruiter/recruiter_cubit.dart';
 import 'package:superheros/core/app_font.dart';
 import 'package:superheros/core/widgets/global_drawer_btn.dart';
 import 'package:superheros/presentation/admin/recruiter/widget/recruiter_data.dart';
@@ -11,6 +13,7 @@ class RecruiterDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final recruiter= context.read<RecruiterCubit>();
     return Scaffold(
       appBar: AppBar(title: Text(AppString.recruiter)),
       body: Padding(
@@ -19,22 +22,22 @@ class RecruiterDetails extends StatelessWidget {
           children: [
             SizedBox(height: 83.h),
             RecruiterData(
-              name: "Hassan Ashraf Hassan",
-              mail: "hassanashraf132001@gmail.com",
-              phone: "01114898895",
-              grad: "grads",
+              name:recruiter.selectedRecruiter?.name?? "Hassan Ashraf Hassan",
+              mail:recruiter.selectedRecruiter?.mail?? "hassanashraf132001@gmail.com",
+              phone:recruiter.selectedRecruiter?.phone?? "01114898895",
+              grad:recruiter.selectedRecruiter?.major?? "grads",
             ),
             SizedBox(height: 15.h),
             RecruiterData(
-              name: "TL : Hassan Ashraf Hassan ",
-              mail: "hassanashraf132001@gmail.com",
-              phone: "0111489993",
+              name:recruiter.selectedRecruiter?.leader?.name?? "TL : Hassan Ashraf Hassan ",
+              mail: recruiter.selectedRecruiter?.leader?.mail??"hassanashraf132001@gmail.com",
+              phone:recruiter.selectedRecruiter?.leader?.phone?? "0111489993",
             ),
             SizedBox(height: 15.h),
             RecruiterData(
-              name: "UM : Hassan Ashraf Hassan ",
-              mail: "hassanashraf132001@gmail.com",
-              phone: "0111489993",
+              name:recruiter.selectedRecruiter?.unitManger?.name?? "UM : Hassan Ashraf Hassan ",
+              mail: recruiter.selectedRecruiter?.unitManger?.mail??"hassanashraf132001@gmail.com",
+              phone:recruiter.selectedRecruiter?.unitManger?.phone?? "0111489993",
             ),
           ],
         ),

@@ -15,10 +15,12 @@ class HoldCandidateModel extends Candidate {
   static const String facultyKey = "facultyKey";
   static const String birthKey = "birthKey";
   static const String nationalIdKey = "nationalIdKey";
+  static const String recruiterIdKey = "recruiterIdKey";
 
   ///
   /// -------------
   HoldCandidateModel({
+    required super.recruiterId,
     required super.nationalId,
     required super.birth,
     required super.faculty,
@@ -35,6 +37,7 @@ class HoldCandidateModel extends Candidate {
 
   HoldCandidateModel.fromJson(Map<String, dynamic> json)
       : this(
+    recruiterId: json[recruiterIdKey],
     nationalId: json[nationalIdKey],
     birth: json[birthKey],
     faculty: json[facultyKey],
@@ -51,6 +54,7 @@ class HoldCandidateModel extends Candidate {
 
   Map<String, dynamic> toJson() {
     return {
+      recruiterIdKey:recruiterId,
       nationalIdKey: nationalId,
       birthKey: birth,
       facultyKey: faculty,

@@ -4,6 +4,8 @@ import 'package:superheros/data/model/recruiter_model.dart';
 class TeamLeaderModel extends TeamLeader {
   /// json key
   ///
+  static const String uidKey = "uidKey";
+  static const String managerIdKey = "managerIdKey";
   static const String phoneKey = "phoneKey";
   static const String nameKey = "nameKey";
   static const String mailKey = "mailKey";
@@ -16,6 +18,8 @@ class TeamLeaderModel extends TeamLeader {
   ///
   /// ------------------
   TeamLeaderModel({
+    super.uid,
+    super.managerId,
     required super.phone,
     required super.name,
     required super.mail,
@@ -28,6 +32,8 @@ class TeamLeaderModel extends TeamLeader {
 
   TeamLeaderModel.fromJson(Map<String, dynamic> json)
       : this(
+    uid: json[uidKey],
+    managerId: json[managerIdKey],
     phone: json[phoneKey],
     name: json[nameKey],
     mail: json[mailKey],
@@ -40,6 +46,8 @@ class TeamLeaderModel extends TeamLeader {
 
   Map<String,dynamic>toJson(){
     return {
+      uidKey:uid,
+      managerIdKey:managerId,
       phoneKey:phone,
       nameKey:name,
       mailKey:mail,
@@ -47,7 +55,7 @@ class TeamLeaderModel extends TeamLeader {
       passwordKey:password,
       recruitersKey:recruiters?.map((e)=>e.toJson()).toList()??[],
       docIdKey:docId,
-      mangerKey:manger
+      mangerKey:manger?.toJson()
     };
   }
 }

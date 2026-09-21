@@ -3,6 +3,8 @@ import 'package:superheros/data/entity/job_offer.dart';
 class JobOfferModel extends JobOffer {
   /// json key
   ///
+  ///
+  static const String creatorIdKey = "creatorIdKey";
   static const String locationKey = "locationKey";
   static const String docIdKey = "docIdKey";
   static const String experienceKey = "experienceKey";
@@ -20,6 +22,7 @@ class JobOfferModel extends JobOffer {
   ///
   /// -------------
   JobOfferModel({
+    super.creatorId,
     required super.location,
     required super.experience,
     required super.holdDate,
@@ -37,6 +40,7 @@ class JobOfferModel extends JobOffer {
 
   JobOfferModel.fromJson(Map<String, dynamic> json)
     : this(
+    creatorId: json[creatorIdKey],
         location: json[locationKey],
         experience: json[experienceKey],
         holdDate: json[holdDateKey],
@@ -54,6 +58,7 @@ class JobOfferModel extends JobOffer {
 
   Map<String, dynamic> toJson() {
     return {
+      creatorIdKey:creatorId,
       locationKey: location,
       experienceKey: experience,
       holdDateKey: holdDate,

@@ -7,6 +7,8 @@ class TeamLeader extends UnitManger {
   UnitManagerModel? manger;
   List<RecruiterModel>? recruiters;
   TeamLeader({
+    super.uid,
+    super.managerId,
     super.docId,
     required super.phone,
     required super.name,

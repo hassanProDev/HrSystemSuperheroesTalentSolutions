@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:superheros/business/team_leader/team_leader_cubit.dart';
 import 'package:superheros/core/app_font.dart';
 import 'package:superheros/core/app_string.dart';
 import 'package:superheros/core/widgets/global_drawer_btn.dart';
@@ -10,6 +12,7 @@ class TeamLeaderDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final leader=context.read<TeamLeaderCubit>();
     return Scaffold(
       appBar: AppBar(title: Text(AppString.teamLeader)),
       body: Padding(
@@ -18,16 +21,16 @@ class TeamLeaderDetails extends StatelessWidget {
           children: [
             SizedBox(height: 83.h),
             TeamLeaderData(
-              name: "Hassan Ashraf Hassan",
-              mail: "hassanashraf132001@gmail.com",
-              phone: "01114898895",
-              grad: "grads",
+              name: leader.selectedTeamLeader?.name??"",
+              mail: leader.selectedTeamLeader?.mail??"",
+              phone: leader.selectedTeamLeader?.phone??"",
+              grad: leader.selectedTeamLeader?.major??"",
             ),
             SizedBox(height: 15.h),
             TeamLeaderData(
-              name: "Hassan Ashraf Hassan Emam",
-              mail: "hassanashraf132001@gmail.com",
-              phone: "0111489993",
+              name:leader.selectedTeamLeader?.manger?.name?? "Hassan Ashraf Hassan Emam",
+              mail: leader.selectedTeamLeader?.manger?.mail??"hassanashraf132001@gmail.com",
+              phone: leader.selectedTeamLeader?.manger?.phone??"0111489993",
             ),
           ],
         ),

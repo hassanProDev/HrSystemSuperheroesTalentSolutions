@@ -5,6 +5,8 @@ import 'package:superheros/core/app_string.dart';
 import 'package:superheros/core/color_manager.dart';
 import 'package:superheros/core/widgets/global_drawer_btn.dart';
 import 'package:superheros/data/entity/candidate.dart';
+import 'package:superheros/data/entity/unit_manger.dart';
+import 'package:superheros/data/model/unit_manager_model.dart';
 import 'package:superheros/presentation/admin/recruiter/widget/recruiter_data.dart';
 import 'package:superheros/presentation/admin/schedule/widget/candidate_data.dart';
 import 'package:superheros/presentation/admin/schedule/widget/schedule_data.dart';
@@ -37,8 +39,8 @@ class ScheduleDetails extends StatelessWidget {
               SizedBox(height: 15.h),
 
               CandidateData(
-
                 candidate: Candidate(
+                  recruiterId: "",
                   nationalId: "342354657890787",
                   birth: DateTime.now(),
                   faculty: "faculty of MIS",
@@ -48,7 +50,7 @@ class ScheduleDetails extends StatelessWidget {
                   name: "Hassan Ashraf Hassan",
                   nationality: "Egyption",
                   phone: "012345678909",
-                  age: 15
+                  age: 15,
                 ),
               ),
               SizedBox(height: 15.h),
@@ -65,10 +67,13 @@ class ScheduleDetails extends StatelessWidget {
               ),
               SizedBox(height: 15.h),
               UnitManagerData(
-                name: "Hassan Ashraf Hassan",
-                mail: "hassanashraf132001@gmail.com",
-                phone: "01234567887",
-                grad: "",
+                unitManger: UnitManger(
+                  phone: "01234567887",
+                  name: "Hassan Ashraf Hassan",
+                  mail: "hassanashraf132001@gmail.com",
+                  major: "major",
+                  password: "password",
+                ),
               ),
             ],
           ),

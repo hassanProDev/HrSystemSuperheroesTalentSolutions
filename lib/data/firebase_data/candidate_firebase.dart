@@ -19,6 +19,9 @@ class CandidateFirebase {
   Stream<QuerySnapshot<CandidateModel>> getAllCandidates() {
     return candidateCol.snapshots();
   }
+  Stream<QuerySnapshot<CandidateModel>> getMyCandidates(String id) {
+    return candidateCol.where("recruiterIdKey",isEqualTo: id).snapshots();
+  }
 
   Future<DocumentSnapshot<CandidateModel>> getCandidate(String id) {
     return candidateCol.doc(id).get();

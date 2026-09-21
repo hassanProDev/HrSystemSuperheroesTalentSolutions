@@ -3,19 +3,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:superheros/core/app_font.dart';
 import 'package:superheros/core/assets_manager.dart';
 import 'package:superheros/core/color_manager.dart';
+import 'package:superheros/core/utils/helper_method.dart';
+import 'package:superheros/data/entity/unit_manger.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class UnitManagerData extends StatelessWidget {
-  final String name;
-  final String phone;
-  final String mail;
-  final String grad;
-
+  // final String name;
+  // final String phone;
+  // final String mail;
+  // final String grad;
+  final UnitManger unitManger;
   const UnitManagerData({
     super.key,
-    required this.name,
-    required this.mail,
-    required this.phone,
-    required this.grad,
+    // required this.name,
+    // required this.mail,
+    // required this.phone,
+    // required this.grad,
+    required this.unitManger,
   });
 
   @override
@@ -32,19 +36,21 @@ class UnitManagerData extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text(name, style: AppFont.blackRegular16),
-                Text(phone, style: AppFont.grey14),
-                Text(mail, style: AppFont.grey14),
-                Text("Candidates: 0", style: AppFont.grey14),
-                Text("Team Leaders: 0", style: AppFont.grey14),
-                Text("Recruiters: 0", style: AppFont.grey14),
-                Text("Recruiters of Unit: 0", style: AppFont.grey14),
+                Text(unitManger.name, style: AppFont.blackRegular16),
+                Text(unitManger.phone, style: AppFont.grey14),
+                Text(unitManger.mail, style: AppFont.grey14),
+                // Text("Candidates: 0", style: AppFont.grey14),
+                // Text("Team Leaders: 0", style: AppFont.grey14),
+                // Text("Recruiters: 0", style: AppFont.grey14),
+                // Text("Recruiters of Unit: 0", style: AppFont.grey14),
               ],
             ),
             Column(mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () async{
+                    await HelperMethod.openPhone(unitManger.phone);
+                  },
                   icon: SizedBox(
                     width: 24.w,
                     height: 24.h,
@@ -52,7 +58,9 @@ class UnitManagerData extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  onPressed: () {},
+                  onPressed: ()async {
+                    await HelperMethod.openWhatsApp(phone: unitManger.phone);
+                  },
                   icon: SizedBox(
                     width: 24.w,
                     height: 24.h,

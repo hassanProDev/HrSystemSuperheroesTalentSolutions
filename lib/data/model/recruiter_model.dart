@@ -8,6 +8,8 @@ class RecruiterModel extends Recruiter {
   /// json key
   ///
   static const String phoneKey = "phoneKey";
+  static const String uidKey = "uidKey";
+  static const String managerIdKey = "managerIdKey";
   static const String nameKey = "nameKey";
   static const String mailKey = "mailKey";
   static const String majorKey = "majorKey";
@@ -19,6 +21,7 @@ class RecruiterModel extends Recruiter {
   ///
   /// ------------------
   RecruiterModel({
+    super.uid,
     required super.phone,
     required super.name,
     required super.mail,
@@ -27,31 +30,34 @@ class RecruiterModel extends Recruiter {
     super.docId,
     super.leader,
     super.unitManger,
-
+    super.managerId,
   });
 
   RecruiterModel.fromJson(Map<String, dynamic> json)
-      : this(
-      phone: json[phoneKey],
-      name: json[nameKey],
-      mail: json[mailKey],
-      major: json[majorKey],
-      password: json[passwordKey],
-      unitManger: UnitManagerModel.fromJson(jsonDecode(json[unitMangerKey])),
-      docId: json[docIdKey],
-      leader: TeamLeaderModel.fromJson(jsonDecode(json[leaderKey])),
-  );
+    : this(uid: json[uidKey],
+        managerId: json[managerIdKey],
+        phone: json[phoneKey],
+        name: json[nameKey],
+        mail: json[mailKey],
+        major: json[majorKey],
+        password: json[passwordKey],
+        unitManger: json[unitMangerKey]!=null?UnitManagerModel.fromJson(json[unitMangerKey]??{}):json[unitMangerKey],
+        docId: json[docIdKey],
+        leader:json[leaderKey]!=null? TeamLeaderModel.fromJson(json[leaderKey]):json[leaderKey],
+      );
 
-  Map<String,dynamic>toJson(){
+  Map<String, dynamic> toJson() {
     return {
-      phoneKey:phone,
-      nameKey:name,
-      mailKey:mail,
-      majorKey:major,
-      passwordKey:password,
-      unitMangerKey:unitManger?.toJson(),
-      leaderKey:leader?.toJson(),
-      docIdKey:docId,
+      uidKey:uid,
+      managerIdKey: managerId,
+      phoneKey: phone,
+      nameKey: name,
+      mailKey: mail,
+      majorKey: major,
+      passwordKey: password,
+      unitMangerKey: unitManger?.toJson(),
+      leaderKey: leader?.toJson(),
+      docIdKey: docId,
     };
   }
 }

@@ -6,7 +6,9 @@ class Recruiter extends UnitManger {
   UnitManagerModel? unitManger;
   TeamLeaderModel? leader;
 
-  Recruiter({
+
+  Recruiter({super.uid,
+    super.managerId,
     super.docId,
     required super.phone,
     required super.name,

@@ -31,6 +31,7 @@ class AppString {
   static const String interviewAddress="Interview Address";
   static const String interviewLocation="Interview Map Location";
   static const String workType="Work Type";
+  static const String language="Language";
   static const String offerHoldDate="Offer Hold date";
   static const String requiredExp="Required Experience";
   static const String mail="Mail";

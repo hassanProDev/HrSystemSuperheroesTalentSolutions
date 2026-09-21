@@ -23,7 +23,13 @@ class ScheduleScreen extends StatelessWidget {
             SizedBox(height: 32.h),
             GlobalSearch(),
             SizedBox(height: 38.h),
-            GlobalListview(widgets: schedules),
+          Expanded(
+            child: ListView.separated(separatorBuilder: (context,index)=>SizedBox(height: 8.h,),
+              itemCount: schedules.length,
+              itemBuilder: (context, index) => schedules[index],
+            ),
+          )
+            // GlobalListview(widgets: schedules),
           ],
         ),
       ),
