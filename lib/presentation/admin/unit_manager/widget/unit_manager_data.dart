@@ -5,7 +5,6 @@ import 'package:superheros/core/assets_manager.dart';
 import 'package:superheros/core/color_manager.dart';
 import 'package:superheros/core/utils/helper_method.dart';
 import 'package:superheros/data/entity/unit_manger.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class UnitManagerData extends StatelessWidget {
   // final String name;

@@ -6,7 +6,6 @@ import 'package:superheros/core/app_font.dart';
 import 'package:superheros/core/app_string.dart';
 import 'package:superheros/core/color_manager.dart';
 import 'package:superheros/core/widgets/global_drawer_btn.dart';
-import 'package:superheros/core/widgets/global_gridview.dart';
 import 'package:superheros/core/widgets/global_search.dart';
 import 'package:superheros/core/widgets/home_item.dart';
 import 'package:superheros/route_manager.dart';

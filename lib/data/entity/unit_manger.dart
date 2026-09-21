@@ -1,4 +1,3 @@
-import 'package:superheros/data/entity/team_leader.dart';
 import 'package:superheros/data/model/team_leader_model.dart';
 
 class UnitManger {

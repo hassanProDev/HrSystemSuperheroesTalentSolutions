@@ -13,13 +13,13 @@ import 'package:superheros/data/model/candidate_model.dart';
 class AddOnHold extends StatelessWidget {
   AddOnHold({super.key});
 
-  TextEditingController name = TextEditingController();
-  TextEditingController mail = TextEditingController();
-  TextEditingController phone = TextEditingController();
-  TextEditingController nationality = TextEditingController();
-  TextEditingController nationalId = TextEditingController();
-  TextEditingController birthDay = TextEditingController();
-  TextEditingController note = TextEditingController();
+  final TextEditingController name = TextEditingController();
+  final TextEditingController mail = TextEditingController();
+  final TextEditingController phone = TextEditingController();
+  final TextEditingController nationality = TextEditingController();
+  final TextEditingController nationalId = TextEditingController();
+  final TextEditingController birthDay = TextEditingController();
+  final TextEditingController note = TextEditingController();
   bool grad = false;
   final formKey = GlobalKey<FormState>();
 

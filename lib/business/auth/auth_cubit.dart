@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:meta/meta.dart';
-import 'package:superheros/data/entity/unit_manger.dart';
 import 'package:superheros/data/firebase_data/recruiter_firebase.dart';
 import 'package:superheros/data/firebase_data/teamleader_firebase.dart';
 import 'package:superheros/data/firebase_data/unit_manager_firebase.dart';

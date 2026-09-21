@@ -1,7 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:superheros/data/entity/job_offer.dart';
 import 'package:superheros/data/model/job_offer_model.dart';
-import 'package:superheros/data/model/partner_model.dart';
 
 class JobOfferFirebase {
   final jobFire = FirebaseFirestore.instance

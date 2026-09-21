@@ -3,25 +3,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:superheros/business/auth/auth_cubit.dart';
-import 'package:superheros/business/recruiter/recruiter_cubit.dart';
 import 'package:superheros/business/team_leader/team_leader_cubit.dart';
 import 'package:superheros/business/unit_manager/unit_manager_cubit.dart';
 import 'package:superheros/core/app_string.dart';
 import 'package:superheros/core/color_manager.dart';
 import 'package:superheros/core/widgets/global_drawer_btn.dart';
 import 'package:superheros/core/widgets/global_text_form_field.dart';
-import 'package:superheros/data/entity/team_leader.dart';
 import 'package:superheros/data/model/recruiter_model.dart';
-import 'package:superheros/presentation/admin/team_lead/team_leader_screen.dart';
 import 'package:superheros/route_manager.dart';
 
 class AddRecruiter extends StatelessWidget {
   AddRecruiter({super.key});
 
-  TextEditingController name = TextEditingController();
-  TextEditingController phone = TextEditingController();
-  TextEditingController mail = TextEditingController();
-  TextEditingController major = TextEditingController();
+  final TextEditingController name = TextEditingController();
+  final TextEditingController phone = TextEditingController();
+  final TextEditingController mail = TextEditingController();
+  final TextEditingController major = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
   @override

@@ -1,6 +1,5 @@
 import 'package:bloc/bloc.dart';
 import 'package:meta/meta.dart';
-import 'package:superheros/data/entity/partner.dart';
 import 'package:superheros/data/firebase_data/partner_firebase.dart';
 import 'package:superheros/data/model/partner_model.dart';
 

@@ -12,7 +12,7 @@ import 'package:superheros/data/model/partner_model.dart';
 class AddPartner extends StatelessWidget {
   AddPartner({super.key});
 
-  TextEditingController name = TextEditingController();
+  final TextEditingController name = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
   @override

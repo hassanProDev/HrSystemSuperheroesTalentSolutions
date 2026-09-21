@@ -31,7 +31,6 @@
 //   }
 // }
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:superheros/data/entity/unit_manger.dart';
 import 'package:superheros/data/model/unit_manager_model.dart';
 
 class UnitManagerFirebase {

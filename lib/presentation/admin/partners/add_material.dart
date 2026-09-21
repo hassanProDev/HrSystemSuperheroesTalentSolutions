@@ -5,7 +5,6 @@ import 'package:superheros/business/job_offer/job_offer_cubit.dart';
 import 'package:superheros/core/app_string.dart';
 import 'package:superheros/core/color_manager.dart';
 import 'package:superheros/core/widgets/global_drawer_btn.dart';
-import 'package:superheros/core/widgets/global_text_form_field.dart';
 import 'package:superheros/route_manager.dart';
 
 class AddMaterial extends StatelessWidget {

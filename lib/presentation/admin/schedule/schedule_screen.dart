@@ -5,7 +5,6 @@ import 'package:superheros/core/app_string.dart';
 import 'package:superheros/core/color_manager.dart';
 import 'package:superheros/core/widgets/global_drawer_btn.dart';
 import 'package:superheros/core/widgets/global_list_tile.dart';
-import 'package:superheros/core/widgets/global_listview.dart';
 import 'package:superheros/core/widgets/global_search.dart';
 import 'package:superheros/route_manager.dart';
 

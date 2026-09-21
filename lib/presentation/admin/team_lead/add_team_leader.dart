@@ -14,10 +14,10 @@ import 'package:superheros/route_manager.dart';
 class AddTeamLeader extends StatelessWidget {
   AddTeamLeader({super.key});
 
-  TextEditingController name = TextEditingController();
-  TextEditingController mail = TextEditingController();
-  TextEditingController phone = TextEditingController();
-  TextEditingController major = TextEditingController();
+  final TextEditingController name = TextEditingController();
+  final TextEditingController mail = TextEditingController();
+  final TextEditingController phone = TextEditingController();
+  final TextEditingController major = TextEditingController();
 
   final formKey = GlobalKey<FormState>();
 

@@ -1,4 +1,3 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,16 +6,14 @@ import 'package:superheros/core/app_string.dart';
 import 'package:superheros/core/color_manager.dart';
 import 'package:superheros/core/widgets/global_drawer_btn.dart';
 import 'package:superheros/core/widgets/global_text_form_field.dart';
-import 'package:superheros/data/entity/unit_manger.dart';
-import 'package:superheros/data/firebase_data/user_auth.dart';
 import 'package:superheros/data/model/unit_manager_model.dart';
 import 'package:superheros/route_manager.dart';
 
 class AddUnitManager extends StatelessWidget {
-  TextEditingController email = TextEditingController();
-  TextEditingController major = TextEditingController();
-  TextEditingController name = TextEditingController();
-  TextEditingController phone = TextEditingController();
+  final TextEditingController email = TextEditingController();
+  final TextEditingController major = TextEditingController();
+  final TextEditingController name = TextEditingController();
+  final TextEditingController phone = TextEditingController();
   final formKey = GlobalKey<FormState>();
 
   // const AddUnitManager({super.key});

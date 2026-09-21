@@ -3,13 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:superheros/business/partner/partner_cubit.dart';
 import 'package:superheros/core/app_string.dart';
-import 'package:superheros/core/widgets/global_gridview.dart';
 import 'package:superheros/core/widgets/global_search.dart';
 import 'package:superheros/core/widgets/home_item.dart';
 import 'package:superheros/route_manager.dart';
 
 class PartnersScreen extends StatelessWidget {
-  PartnersScreen({super.key});
+const  PartnersScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

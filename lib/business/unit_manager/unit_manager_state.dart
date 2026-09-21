@@ -20,7 +20,7 @@ final class AddUnitManagerFailure extends UnitManagerState {
 final class GetAllUnitManagersLoading extends UnitManagerState {}
 
 final class GetAllUnitManagersSuccess extends UnitManagerState {
-  String message;
+  final String message;
   List<UnitManger> managers = [];
   GetAllUnitManagersSuccess({required this.managers,required this.message});
 }
@@ -38,11 +38,11 @@ final class ManagerSelected extends UnitManagerState {
 }
 
 final class GetManagerSuccess extends UnitManagerState{
-  String message;
+  final String message;
   GetManagerSuccess(this.message);
 }
 final class GetManagerFailure extends UnitManagerState{
-  String error;
+  final String error;
   GetManagerFailure(this.error);
 }
 final class GetManagerLoading extends UnitManagerState{}

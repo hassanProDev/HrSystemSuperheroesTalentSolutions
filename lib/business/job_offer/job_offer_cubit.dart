@@ -2,7 +2,6 @@ import 'package:bloc/bloc.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:meta/meta.dart';
-import 'package:superheros/data/entity/job_offer.dart';
 import 'package:superheros/data/firebase_data/job_offer_firebase.dart';
 import 'package:superheros/data/model/job_offer_model.dart';
 

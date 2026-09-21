@@ -6,7 +6,6 @@ import 'package:superheros/core/color_manager.dart';
 import 'package:superheros/core/widgets/global_drawer_btn.dart';
 import 'package:superheros/data/entity/candidate.dart';
 import 'package:superheros/data/entity/unit_manger.dart';
-import 'package:superheros/data/model/unit_manager_model.dart';
 import 'package:superheros/presentation/admin/recruiter/widget/recruiter_data.dart';
 import 'package:superheros/presentation/admin/schedule/widget/candidate_data.dart';
 import 'package:superheros/presentation/admin/schedule/widget/schedule_data.dart';

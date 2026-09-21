@@ -31,10 +31,10 @@ final class GetTeamLeaderSuccess extends TeamLeaderState {
 final class GetTeamLeaderLoaded extends TeamLeaderState {}
 
 final class GetManagerSuccess extends  TeamLeaderState{
-  String message;
+  final String message;
   GetManagerSuccess(this.message);
 }final class GetManagerFailure extends  TeamLeaderState{
-  String error;
+ final  String error;
   GetManagerFailure(this.error);
 }
 final class GetManagerLoading extends  TeamLeaderState{

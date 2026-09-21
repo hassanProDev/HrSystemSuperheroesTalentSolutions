@@ -1,4 +1,3 @@
-import 'package:superheros/data/entity/recruiter.dart';
 import 'package:superheros/data/entity/unit_manger.dart';
 import 'package:superheros/data/model/recruiter_model.dart';
 import 'package:superheros/data/model/unit_manager_model.dart';
