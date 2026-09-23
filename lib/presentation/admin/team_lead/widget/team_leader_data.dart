@@ -3,18 +3,23 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:superheros/core/app_font.dart';
 import 'package:superheros/core/assets_manager.dart';
 import 'package:superheros/core/color_manager.dart';
+import 'package:superheros/core/utils/helper_method.dart';
+import 'package:superheros/data/entity/team_leader.dart';
+
 
 class TeamLeaderData extends StatelessWidget {
-  final String name;
-  final String phone;
-  final String mail;
-  final String? grad;
-
+  // final String name;
+  // final String phone;
+  // final String mail;
+  // final String? grad;
+  final TeamLeader  teamLeader ; 
+   
   const TeamLeaderData({
     super.key,
-    required this.name,
-    required this.mail,
-    required this.phone,
+  //   required this.name,
+   //  required this.mail,
+    // required this.phone,
+    required this.teamLeader 
     this.grad,
   });
 
@@ -32,9 +37,9 @@ class TeamLeaderData extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text(name, style: AppFont.blackRegular16),
-                Text(phone, style: AppFont.grey14),
-                Text(mail, style: AppFont.grey14),
+                Text(teamLeader.name, style: AppFont.blackRegular16),
+                Text(teamLeader.phone, style: AppFont.grey14),
+                Text(teamLeader.mail, style: AppFont.grey14),
                 // Text("Candidates: 0", style: AppFont.grey14),
                 // Text("Team Leaders: 0", style: AppFont.grey14),
                 // Text("Recruiters: 0", style: AppFont.grey14),
@@ -44,7 +49,9 @@ class TeamLeaderData extends StatelessWidget {
             Column(mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () async {
+                    await HelperMethod.openPhone(phone: teamLeader.phone);
+                  },
                   icon: SizedBox(
                     width: 24.w,
                     height: 24.h,
@@ -52,7 +59,9 @@ class TeamLeaderData extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () async {
+                    await HelperMethod.openWhatsApp(phone: teamLeader.phone);
+                  },
                   icon: SizedBox(
                     width: 24.w,
                     height: 24.h,
