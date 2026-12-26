@@ -15,7 +15,10 @@ class RecruiterScreen extends StatelessWidget {
     context.read<RecruiterCubit>().getAllRecruiter();
     return BlocListener<RecruiterCubit, RecruiterState>(
       listener: (context, state) {
-        if(state is GetAllRecruiterSuccess){
+        if (state is SelectRecruiter) {
+          Navigator.pushNamed(context, RouteManager.recruiterDetails);
+        }
+        if (state is GetAllRecruiterSuccess) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
               backgroundColor: Colors.blue,
@@ -23,7 +26,6 @@ class RecruiterScreen extends StatelessWidget {
             ),
           );
         }
-
       },
       child: Scaffold(
         appBar: AppBar(title: Text(AppString.recruiters)),
@@ -39,7 +41,7 @@ class RecruiterScreen extends StatelessWidget {
                   children: [
                     SizedBox(height: 32.h),
                     GlobalSearch(
-                      onChanged: (v){
+                      onChanged: (v) {
                         context.read<RecruiterCubit>().searchRecruiter(v);
                       },
                     ),
@@ -49,16 +51,16 @@ class RecruiterScreen extends StatelessWidget {
                         separatorBuilder: (context, index) =>
                             SizedBox(height: 8.h),
                         itemCount: state.allRecruiters.length,
-                        itemBuilder: (context, index) =>
-                            GlobalListTile(
-                              name: state.allRecruiters[index].name,
-                              mail: state.allRecruiters[index].mail,
-                              phone: state.allRecruiters[index].phone,
-                              onTap: (context){
-                                context.read<RecruiterCubit>().selectRecruiter(state.allRecruiters[index]);
-                                Navigator.pushNamed(context, RouteManager.recruiterDetails);
-                              },
-                            ),
+                        itemBuilder: (context, index) => GlobalListTile(
+                          name: state.allRecruiters[index].name,
+                          mail: state.allRecruiters[index].mail,
+                          phone: state.allRecruiters[index].phone,
+                          onTap: (context) {
+                            context.read<RecruiterCubit>().selectRecruiter(
+                              state.allRecruiters[index],
+                            );
+                          },
+                        ),
                       ),
                     ),
                   ],

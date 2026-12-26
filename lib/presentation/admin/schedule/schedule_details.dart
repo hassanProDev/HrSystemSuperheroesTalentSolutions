@@ -53,17 +53,17 @@ class ScheduleDetails extends StatelessWidget {
                 ),
               ),
               SizedBox(height: 15.h),
-              RecruiterData(
-                name: "Hassan Ashraf Hassan",
-                mail: "hassanashraf132001@gmail.com",
-                phone: "01234567887",
-              ),
+              // RecruiterData(
+              //   name: "Hassan Ashraf Hassan",
+              //   mail: "hassanashraf132001@gmail.com",
+              //   phone: "01234567887",
+              // ),
               SizedBox(height: 15.h),
-              TeamLeaderData(
-                name: "Hassan Ashraf Hassan",
-                mail: "hassanashraf132001@gmail.com",
-                phone: "01234567887",
-              ),
+              // TeamLeaderData(
+              //   name: "Hassan Ashraf Hassan",
+              //   mail: "hassanashraf132001@gmail.com",
+              //   phone: "01234567887",
+              // ),
               SizedBox(height: 15.h),
               UnitManagerData(
                 unitManger: UnitManger(

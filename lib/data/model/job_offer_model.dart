@@ -1,3 +1,4 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:superheros/data/entity/job_offer.dart';
 
 class JobOfferModel extends JobOffer {
@@ -18,6 +19,7 @@ class JobOfferModel extends JobOffer {
   static const String partnerIdKey = "partnerIdKey";
   static const String materialsKey = "materialsKey";
   static const String noteKey = "noteKey";
+  static const String salaryExKey = "salaryExKey";
 
   ///
   /// -------------
@@ -36,14 +38,15 @@ class JobOfferModel extends JobOffer {
     super.materials,
     super.note,
     super.docId,
+    super.salaryEx,
   });
 
   JobOfferModel.fromJson(Map<String, dynamic> json)
     : this(
-    creatorId: json[creatorIdKey],
+        creatorId: json[creatorIdKey],
         location: json[locationKey],
         experience: json[experienceKey],
-        holdDate: json[holdDateKey],
+        holdDate: (json[holdDateKey] as Timestamp).toDate(),
         inerLocation: json[inerLocationKey],
         name: json[nameKey],
         description: json[descriptionKey],
@@ -54,11 +57,12 @@ class JobOfferModel extends JobOffer {
         materials: json[materialsKey],
         note: json[noteKey],
         docId: json[docIdKey],
+        salaryEx: json[salaryExKey],
       );
 
   Map<String, dynamic> toJson() {
     return {
-      creatorIdKey:creatorId,
+      creatorIdKey: creatorId,
       locationKey: location,
       experienceKey: experience,
       holdDateKey: holdDate,
@@ -72,6 +76,7 @@ class JobOfferModel extends JobOffer {
       materialsKey: materials,
       noteKey: note,
       docIdKey: docId,
+      salaryExKey: salaryEx,
     };
   }
 }

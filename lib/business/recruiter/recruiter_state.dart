@@ -28,3 +28,4 @@ final class GetAllRecruiterFailure extends RecruiterState {
 }
 
 final class GetAllRecruiterLoaded extends RecruiterInitial{}
+final class SelectRecruiter extends RecruiterInitial{}

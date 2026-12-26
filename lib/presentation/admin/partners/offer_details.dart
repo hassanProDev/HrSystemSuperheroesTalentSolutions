@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:superheros/business/job_offer/job_offer_cubit.dart';
 import 'package:superheros/core/app_font.dart';
 import 'package:superheros/core/app_string.dart';
 import 'package:superheros/core/color_manager.dart';
@@ -12,77 +14,85 @@ class OfferDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<JobOfferCubit>().selectedOffer;
     return Scaffold(
-      appBar: AppBar(title: Text("TP")),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 30.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            SizedBox(height: 22.h),
-            Text(
-              "13-02-2001",
-              style: AppFont.blackBold18,
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 24.h),
-            Text(
-              "English",
-              style: AppFont.blackBold22,
-              textAlign: TextAlign.center,
-            ),
-            SizedBox(height: 16.h),
-            DescriptionOfferItem(
-              salary: "Up to 19K",
-              location: "5th settlement",
-              typeOfWork: "Rotational",
-            ),
-            SizedBox(height: 16.h),
-            MaterialOfferItem(note: "less than 24h to mention it"),
-            SizedBox(height: 42.h),
-            Text("Note", style: AppFont.blackRegular16),
-            Text(
-              "any important data or note for offer",
-              style: AppFont.blackRegular16,
-            ),
-          ],
+        appBar: AppBar(title: Text(cubit!.name)),
+        body: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 30.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(height: 22.h),
+              Text(
+                cubit!.holdDate.toText,
+                style: AppFont.blackBold18,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 24.h),
+              Text(
+                cubit.language,
+                style: AppFont.blackBold22,
+                textAlign: TextAlign.center,
+              ),
+              SizedBox(height: 16.h),
+              DescriptionOfferItem(
+                salary:cubit.salaryEx!,
+                location: cubit.inerLocation,
+                typeOfWork: cubit.workType,
+                description: cubit.description,
+              ),
+              SizedBox(height: 16.h),
+              MaterialOfferItem(materials: cubit.materials),
+              SizedBox(height: 42.h),
+              Text("Note", style: AppFont.blackRegular16),
+              Text(
+                cubit.note,
+                style: AppFont.blackRegular16,
+              ),
+            ],
+          ),
         ),
-      ),
-      drawer: Drawer(
-        child: Column(
-          children: [
-            SizedBox(height: 62.h),
-            Text(AppString.status, style: AppFont.grey22),
-            SizedBox(height: 20.h),
-            GlobalDrawerBtn(
-              text: AppString.active,
-              onPressed: () {
-                Navigator.pop(context);
-                showDatePicker(
-                  context: context,
-                  firstDate: DateTime.now().add(Duration(days: -7)),
-                  lastDate: DateTime.now().add(Duration(days: 730)),
-                );
-              },
-              color: ColorManager.activeGreenColor,
-            ),
-            GlobalDrawerBtn(
-              text: AppString.onHold,
-              onPressed: () {},
-              color: ColorManager.redColor,
-            ),
-            SizedBox(height: 62.h),
-            Text(AppString.setting, style: AppFont.grey22),
-            SizedBox(height: 20.h),
-            GlobalDrawerBtn(text: AppString.update, onPressed: () {}),
-            GlobalDrawerBtn(
-              text: AppString.delete,
-              onPressed: () {},
-              color: ColorManager.redColor,
-            ),
-          ],
+        drawer: Drawer(
+          child: Column(
+            children: [
+              SizedBox(height: 62.h),
+              Text(AppString.status, style: AppFont.grey22),
+              SizedBox(height: 20.h),
+              GlobalDrawerBtn(
+                text: AppString.active,
+                onPressed: () {
+                  Navigator.pop(context);
+                  showDatePicker(
+                    context: context,
+                    firstDate: DateTime.now().add(Duration(days: -7)),
+                    lastDate: DateTime.now().add(Duration(days: 730)),
+                  );
+                },
+                color: ColorManager.activeGreenColor,
+              ),
+              GlobalDrawerBtn(
+                text: AppString.onHold,
+                onPressed: () {},
+                color: ColorManager.redColor,
+              ),
+              SizedBox(height: 62.h),
+              Text(AppString.setting, style: AppFont.grey22),
+              SizedBox(height: 20.h),
+              GlobalDrawerBtn(text: AppString.update, onPressed: () {}),
+              GlobalDrawerBtn(
+                text: AppString.delete,
+                onPressed: () {},
+                color: ColorManager.redColor,
+              ),
+            ],
+          ),
         ),
-      ),
+
     );
+  }
+}
+extension on DateTime {
+  String get toText{
+    return "$day - $month - $year";
   }
 }

@@ -59,6 +59,7 @@ class HomeScreen extends StatelessWidget {
           GlobalDrawerBtn(text: AppString.blockTL,onPressed: (){},),
           GlobalDrawerBtn(text: AppString.blockUM,onPressed: (){},),
           GlobalDrawerBtn(text: AppString.logOut,color: ColorManager.redColor,onPressed: (){
+            print("user logged out success");
             FirebaseAuth.instance.signOut();
             _restartApp();
           },),

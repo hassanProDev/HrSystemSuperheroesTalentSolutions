@@ -1,6 +1,10 @@
+import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:superheros/business/job_offer/job_offer_cubit.dart';
 import 'package:superheros/core/app_font.dart';
+import 'package:superheros/core/utils/helper_method.dart';
 import 'package:superheros/presentation/admin/partners/widget/offer_card_item.dart';
 
 class OfferDescriptionScreen extends StatelessWidget {
@@ -8,15 +12,16 @@ class OfferDescriptionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final cubit = context.read<JobOfferCubit>().selectedOffer;
     return Scaffold(
-      appBar: AppBar(title: Text("TP")),
+      appBar: AppBar(title: Text(cubit!.name)),
       body: Padding(
-        padding:  EdgeInsets.symmetric(horizontal: 24.w),
+        padding: EdgeInsets.symmetric(horizontal: 24.w),
         child: Column(
           children: [
             SizedBox(height: 18.h),
             Text(
-              "English",
+              cubit.language,
               style: AppFont.blackBold22,
               textAlign: TextAlign.center,
             ),
@@ -25,18 +30,21 @@ class OfferDescriptionScreen extends StatelessWidget {
               children: [
                 Text("Description", style: AppFont.blackRegular16),
                 Spacer(),
-                IconButton(onPressed: () {}, icon: Icon(Icons.copy)),
+                IconButton(onPressed: () async{
+                  await FlutterClipboard.copy(cubit.description);
+                }, icon: Icon(Icons.copy)),
                 SizedBox(width: 16.w),
-                IconButton(onPressed: () {}, icon: Icon(Icons.share)),
+                IconButton(onPressed: () {
+                  HelperMethod.shareText(cubit.description);
+                }, icon: Icon(Icons.share)),
               ],
             ),
             SizedBox(height: 16.h),
             OfferCardItem(
-              data: """"Teleperformance English🇬🇧  ⭐️ Job Details: - Nature of work: Call Center  ⭐️ Benefits: 💰 Salary up to 19K 🎓 Paid training 🩺 Medical and Social insurance 🚌 Transportation Provided 💪 Gym access 🛍️ Discounts in many shopping stores 📱 Line for minutes and internet 💶 KPIs paid in Euro, meaning your salary increases whenever the Euro rate changes  ⭐️ Requirements: 🇬🇧 B2/C1 English 🎓 Grads only  🇪🇬 Egyptians only 🔄 Flexibility with rotational shifts  ⭐️ Working Conditions: 📅 5 working days (2 days off) 🔄 Rotational Shifts, Shift for ladies ends at 2 AM maximum 📍 Job Location: 5th Settlement, New Cairo
-          "Teleperformance English🇬🇧  ⭐️ Job Details: - Nature of work: Call Center  ⭐️ Benefits: 💰 Salary up to 19K 🎓 Paid training 🩺 Medical and Social insurance 🚌 Transportation Provided 💪 Gym access 🛍️ Discounts in many shopping stores 📱 Line for minutes and internet 💶 KPIs paid in Euro, meaning your salary increases whenever the Euro rate changes  ⭐️ Requirements: 🇬🇧 B2/C1 English 🎓 Grads only  🇪🇬 Egyptians only 🔄 Flexibility with rotational shifts  ⭐️ Working Conditions: 📅 5 working days (2 days off) 🔄 Rotational Shifts, Shift for ladies ends at 2 AM maximum 📍 Job Location: 5th Settlement, New Cairo
-          """,
+              data:
+              cubit.description,
             ),
-            SizedBox(height: 24.h,)
+            SizedBox(height: 24.h),
           ],
         ),
       ),

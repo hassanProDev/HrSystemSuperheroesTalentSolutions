@@ -19,6 +19,11 @@ import 'package:superheros/route_manager.dart';
 
 import 'firebase_options.dart';
 
+
+
+/*
+hassanashraf132001@gmail.com
+*/
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);

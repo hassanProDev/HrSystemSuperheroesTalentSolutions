@@ -19,7 +19,9 @@ class AddPartner extends StatelessWidget {
   Widget build(BuildContext context) {
     return BlocListener<PartnerCubit, PartnerState>(
       listener: (context, state) {
-        // TODO: implement listener
+        if(state is AddPartnerSuccess){
+          Navigator.pop(context);
+        }
       },
       child: Scaffold(
         appBar: AppBar(title: Text(AppString.partner)),

@@ -1,12 +1,14 @@
+import 'package:clipboard/clipboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:superheros/core/app_font.dart';
+import 'package:superheros/core/utils/helper_method.dart';
 import 'package:superheros/route_manager.dart';
 
 class MaterialOfferItem extends StatelessWidget {
-  final String note;
+  final String materials;
 
-  const MaterialOfferItem({super.key, required this.note});
+  const MaterialOfferItem({super.key, required this.materials});
 
   @override
   Widget build(BuildContext context) {
@@ -31,13 +33,18 @@ class MaterialOfferItem extends StatelessWidget {
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(note, style: AppFont.blackRegular16),
+                  Text(materials, style: AppFont.blackRegular16),
 
                   Column(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      IconButton(onPressed: () {}, icon: Icon(Icons.share)),
-                      IconButton(onPressed: () {}, icon: Icon(Icons.copy)),
+                      IconButton(onPressed: () {
+                        HelperMethod.shareText(materials);
+                      }, icon: Icon(Icons.share)),
+                      IconButton(onPressed: () async{
+                        await FlutterClipboard.copy(materials);
+
+                      }, icon: Icon(Icons.copy)),
                     ],
                   ),
                 ],

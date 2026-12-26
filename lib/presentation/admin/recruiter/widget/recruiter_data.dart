@@ -3,19 +3,18 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:superheros/core/app_font.dart';
 import 'package:superheros/core/assets_manager.dart';
 import 'package:superheros/core/color_manager.dart';
+import 'package:superheros/core/utils/helper_method.dart';
+import 'package:superheros/data/entity/recruiter.dart';
 
 class RecruiterData extends StatelessWidget {
-  final String name;
-  final String phone;
-  final String mail;
-  final String? grad;
-
+  // final String name;
+  // final String phone;
+  // final String mail;
+  // final String? grad;
+final Recruiter recruiter;
   const RecruiterData({
     super.key,
-    required this.name,
-    required this.mail,
-    required this.phone,
-    this.grad,
+   required this.recruiter
   });
 
   @override
@@ -32,9 +31,9 @@ class RecruiterData extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.start,
               children: [
-                Text(name, style: AppFont.blackRegular16),
-                Text(phone, style: AppFont.grey14),
-                Text(mail, style: AppFont.grey14),
+                Text(recruiter.name, style: AppFont.blackRegular16),
+                Text(recruiter.phone, style: AppFont.grey14),
+                Text(recruiter.mail, style: AppFont.grey14),
                 // Text("Candidates: 0", style: AppFont.grey14),
                 // Text("Team Leaders: 0", style: AppFont.grey14),
                 // Text("Recruiters: 0", style: AppFont.grey14),
@@ -44,7 +43,9 @@ class RecruiterData extends StatelessWidget {
             Column(mainAxisSize: MainAxisSize.min,
               children: [
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () async{
+                    await HelperMethod.openPhone(recruiter.phone);
+                  },
                   icon: SizedBox(
                     width: 24.w,
                     height: 24.h,
@@ -52,7 +53,9 @@ class RecruiterData extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  onPressed: () {},
+                  onPressed: () async{
+                    await HelperMethod.openWhatsApp(phone: recruiter.phone);
+                  },
                   icon: SizedBox(
                     width: 24.w,
                     height: 24.h,

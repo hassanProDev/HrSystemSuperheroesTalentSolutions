@@ -8,53 +8,32 @@ import 'package:superheros/core/widgets/global_drawer_btn.dart';
 import 'package:superheros/route_manager.dart';
 
 class AddDescription extends StatelessWidget {
-  AddDescription({super.key});
+TextEditingController description;
+  AddDescription({super.key,required this.description});
 
-  final descriptionForm = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
-    return BlocListener<JobOfferCubit, JobOfferState>(
-      listener: (context, state) {
-        // TODO: implement listener
-      },
-      child: Scaffold(
-        appBar: AppBar(title: Text("TP Offer")),
-        body: Padding(
-          padding: EdgeInsets.symmetric(horizontal: 30.w),
-          child: Form(
-            key: descriptionForm,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                SizedBox(height: 46.h),
-                Expanded(
-                  child: Scrollbar(
-                    child: TextFormField(
-                      maxLines: null,
-                      controller: context.read<JobOfferCubit>().description,
-                      decoration: const InputDecoration(
-                        border: InputBorder.none,
-                        hintText: AppString.description,
-                      ),
-                    ),
-                  ),
+    return Padding(
+      padding: EdgeInsets.symmetric(horizontal: 30.w),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(height: 46.h),
+          Expanded(
+            child: Scrollbar(
+              child: TextFormField(
+                maxLines: null,
+                controller: description,
+                decoration: const InputDecoration(
+                  border: InputBorder.none,
+                  hintText: AppString.description,
                 ),
-                SizedBox(height: 30.h),
-                GlobalDrawerBtn(
-                  text: AppString.next,
-                  color: ColorManager.primaryColor,
-                  onPressed: () {
-                    if (descriptionForm.currentState!.validate()) {
-                      Navigator.pushNamed(context, RouteManager.addMaterial);
-                    }
-                  },
-                ),
-                SizedBox(height: 30.h),
-              ],
+              ),
             ),
           ),
-        ),
+          SizedBox(height: 30.h),
+],
       ),
     );
   }

@@ -15,41 +15,14 @@ class JobOfferCubit extends Cubit<JobOfferState> {
 
   /////////////////////////////// inputs /////////////////////////////////
 
-  TextEditingController description = TextEditingController();
-  TextEditingController material = TextEditingController();
-  TextEditingController name = TextEditingController();
-  TextEditingController language = TextEditingController();
-  TextEditingController salaryEx = TextEditingController();
-  TextEditingController number = TextEditingController();
-  TextEditingController interviewAddress = TextEditingController();
-  TextEditingController interviewLocation = TextEditingController();
-  TextEditingController workType = TextEditingController();
-  TextEditingController workAddress = TextEditingController();
-  TextEditingController offerHoldDate = TextEditingController();
-  TextEditingController note = TextEditingController();
-  TextEditingController requiredEx = TextEditingController();
 
   ///////////////////////////////////////////////////////////////////////
 
-  void addJobOffer(String partnerId) {
+  void addJobOffer(JobOfferModel jobOffer) {
     emit(AddJobOfferLoading());
     try {
       jobOfferFire.addOffer(
-        JobOfferModel(
-          creatorId: FirebaseAuth.instance.currentUser!.uid,
-          note: note.text,
-          materials: material.text,
-          location: interviewAddress.text,
-          experience: requiredEx.text,
-          holdDate: DateTime.now(),
-          inerLocation: interviewLocation.text,
-          name: name.text,
-          description: description.text,
-          language: language.text,
-          inerMap: interviewLocation.text,
-          workType: workType.text,
-          partnerId: partnerId,
-        ),
+        jobOffer,
       );
       emit(AddJobOfferSuccess("offer added success"));
     } on Exception catch (e) {
@@ -76,7 +49,6 @@ class JobOfferCubit extends Cubit<JobOfferState> {
 
   void searchOffer(String query) {
     final searchQuery = query.trim().toLowerCase();
-
     if (searchQuery.isEmpty) {
       filter = List.from(allOffers);
     } else {
@@ -89,5 +61,12 @@ class JobOfferCubit extends Cubit<JobOfferState> {
   JobOfferModel? selectedOffer;
   void selectOffer(JobOfferModel offer){
     selectedOffer=offer;
+  }
+
+
+  int offerIndex=0;
+  void changeIndex(int index){
+    offerIndex+=index;
+    emit(JobOfferInitial());
   }
 }

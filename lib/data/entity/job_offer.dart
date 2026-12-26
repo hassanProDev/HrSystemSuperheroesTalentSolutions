@@ -13,6 +13,8 @@ class JobOffer {
   String note;
   String partnerId;
   String? docId;
+  String? salaryEx;
+
 
 
 
@@ -32,6 +34,7 @@ class JobOffer {
     required this.partnerId,
     this.materials='',
     this.note='',
-    this.docId
+    this.docId,
+    this.salaryEx
   });
 }

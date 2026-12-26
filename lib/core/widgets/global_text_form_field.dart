@@ -12,6 +12,7 @@ class GlobalTextFormField extends StatelessWidget {
   final IconData? icon;
   final bool? enabled;
   final int? maxLines;
+  final bool notRequired;
 
   const GlobalTextFormField({
     super.key,
@@ -24,6 +25,7 @@ class GlobalTextFormField extends StatelessWidget {
     this.maxLines = 1,
     this.enabled,
     this.obscureText = false,
+    this.notRequired= false
   });
 
   @override
@@ -32,8 +34,13 @@ class GlobalTextFormField extends StatelessWidget {
       controller: controller,
       keyboardType: keyboardType,
       obscureText: obscureText,
-      enabled: enabled,
+      readOnly: enabled??false,
       maxLines: maxLines,
+      validator: (value){
+        if(notRequired)return null;
+        if(value== null || value.isEmpty)return "Please Enter $hint";
+        return null;
+      },
       decoration: InputDecoration(
         hintText: hint,
         isDense: true,

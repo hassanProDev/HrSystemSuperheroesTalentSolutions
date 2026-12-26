@@ -6,6 +6,7 @@ import 'package:superheros/core/app_font.dart';
 import 'package:superheros/core/app_string.dart';
 import 'package:superheros/core/widgets/global_drawer_btn.dart';
 import 'package:superheros/presentation/admin/team_lead/widget/team_leader_data.dart';
+import 'package:superheros/presentation/admin/unit_manager/widget/unit_manager_data.dart';
 
 class TeamLeaderDetails extends StatelessWidget {
   const TeamLeaderDetails({super.key});
@@ -21,16 +22,12 @@ class TeamLeaderDetails extends StatelessWidget {
           children: [
             SizedBox(height: 83.h),
             TeamLeaderData(
-              name: leader.selectedTeamLeader?.name??"",
-              mail: leader.selectedTeamLeader?.mail??"",
-              phone: leader.selectedTeamLeader?.phone??"",
-              grad: leader.selectedTeamLeader?.major??"",
+              teamLeader: leader.selectedTeamLeader!,
+
             ),
             SizedBox(height: 15.h),
-            TeamLeaderData(
-              name:leader.selectedTeamLeader?.manger?.name?? "Hassan Ashraf Hassan Emam",
-              mail: leader.selectedTeamLeader?.manger?.mail??"hassanashraf132001@gmail.com",
-              phone: leader.selectedTeamLeader?.manger?.phone??"0111489993",
+            UnitManagerData(
+              unitManger: leader.selectedTeamLeader!.manger!,
             ),
           ],
         ),

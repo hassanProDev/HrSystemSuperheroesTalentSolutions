@@ -1,3 +1,4 @@
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class HelperMethod {
@@ -31,4 +32,13 @@ class HelperMethod {
       );
     }
   }
+
+  static  void shareText(String text)async{
+    ShareResult shareResult=await SharePlus.instance.share(ShareParams(
+      text: text,
+
+    ),);
+  }
+
 }
+

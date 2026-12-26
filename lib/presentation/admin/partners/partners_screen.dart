@@ -8,7 +8,7 @@ import 'package:superheros/core/widgets/home_item.dart';
 import 'package:superheros/route_manager.dart';
 
 class PartnersScreen extends StatelessWidget {
-const  PartnersScreen({super.key});
+  const PartnersScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,14 @@ const  PartnersScreen({super.key});
     cubit.getAllPartners();
     return BlocListener<PartnerCubit, PartnerState>(
       listener: (context, state) {
-        // TODO: implement listener
+        if (state is GetAllPartnerSuccess) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              backgroundColor: Colors.blue,
+              content: Text(state.message),
+            ),
+          );
+        }
       },
       child: Scaffold(
         appBar: AppBar(title: Text(AppString.partners)),
@@ -32,7 +39,7 @@ const  PartnersScreen({super.key});
                   children: [
                     SizedBox(height: 32.h),
                     GlobalSearch(
-                      onChanged: (v){
+                      onChanged: (v) {
                         cubit.searchPartner(v);
                       },
                     ),
@@ -49,6 +56,7 @@ const  PartnersScreen({super.key});
                           title: state.partners[index].name,
                           onTap: (context) {
                             cubit.selectPartner(state.partners[index]);
+                            Navigator.pushNamed(context, RouteManager.partnerOfferScreen);
                           },
                         ),
                       ),

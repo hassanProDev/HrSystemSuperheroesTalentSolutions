@@ -47,6 +47,7 @@ class AppString {
   static const String logOut="Log Out";
   static const String major="Major";
   static const String next="Next";
+  static const String back="back";
   static const String pending="Pending";
   static const String accepted="Accepted";
   static const String rejected="Rejected";

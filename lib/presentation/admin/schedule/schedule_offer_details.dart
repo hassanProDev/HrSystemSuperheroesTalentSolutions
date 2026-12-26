@@ -38,9 +38,10 @@ class ScheduleOfferDetails extends StatelessWidget {
                 salary: "Up to 19K",
                 location: "5th settlement",
                 typeOfWork: "Rotational",
+                description: "asdas",
               ),
               SizedBox(height: 16.h),
-              MaterialOfferItem(note: "less than 24h to mention it"),
+              MaterialOfferItem(materials: "less than 24h to mention it"),
               SizedBox(height: 42.h),
               Text("Note", style: AppFont.blackRegular16),
               Text(

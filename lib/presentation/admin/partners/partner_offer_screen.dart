@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:superheros/business/job_offer/job_offer_cubit.dart';
+import 'package:superheros/business/partner/partner_cubit.dart';
 import 'package:superheros/core/app_font.dart';
 import 'package:superheros/core/app_string.dart';
 import 'package:superheros/core/color_manager.dart';
@@ -15,11 +16,18 @@ class PartnerOfferScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cubit =context.read<JobOfferCubit>();
+    final cubit = context.read<JobOfferCubit>();
     cubit.getAllOffers();
     return BlocListener<JobOfferCubit, JobOfferState>(
       listener: (context, state) {
-        // TODO: implement listener
+        if (state is GetAllJobOfferSuccess) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              backgroundColor: Colors.blue,
+              content: Text(state.message),
+            ),
+          );
+        }
       },
       child: Scaffold(
         appBar: AppBar(title: Text(AppString.offer)),
@@ -35,7 +43,7 @@ class PartnerOfferScreen extends StatelessWidget {
                   children: [
                     SizedBox(height: 32.h),
                     GlobalSearch(
-                      onChanged: (v){
+                      onChanged: (v) {
                         cubit.searchOffer(v);
                       },
                     ),
@@ -48,13 +56,13 @@ class PartnerOfferScreen extends StatelessWidget {
                           mainAxisSpacing: 18.h,
                         ),
                         itemCount: state.allJobOffers.length,
-                        itemBuilder: (context, index) =>
-                            HomeItem(
-                              title: state.allJobOffers[index].name,
-                              onTap: (context) {
-                                cubit.selectOffer(state.allJobOffers[index]);
-                              },
-                            ),
+                        itemBuilder: (context, index) => HomeItem(
+                          title: state.allJobOffers[index].name,
+                          onTap: (context) {
+                            cubit.selectOffer(state.allJobOffers[index]);
+                            Navigator.pushNamed(context, RouteManager.offerDetails);
+                          },
+                        ),
                       ),
                     ),
                   ],
@@ -66,7 +74,7 @@ class PartnerOfferScreen extends StatelessWidget {
         ),
         floatingActionButton: FloatingActionButton(
           onPressed: () {
-            Navigator.pushNamed(context, RouteManager.addDescription);
+            Navigator.pushNamed(context, RouteManager.addOffer);
           },
           child: Icon(Icons.add, color: Colors.white),
         ),

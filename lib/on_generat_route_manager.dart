@@ -86,10 +86,10 @@ class OnGenerateRouteManager {
         return MaterialPageRoute(builder: (context)=>OfferDescriptionScreen());
       case RouteManager.addPartner:
         return MaterialPageRoute(builder: (context)=>AddPartner());
-      case RouteManager.addMaterial:
-        return MaterialPageRoute(builder: (context)=>AddMaterial());
-      case RouteManager.addDescription:
-        return MaterialPageRoute(builder: (context)=>AddDescription());
+      // case RouteManager.addMaterial:
+      //   return MaterialPageRoute(builder: (context)=>AddMaterial());
+      // case RouteManager.addDescription:
+      //   return MaterialPageRoute(builder: (context)=>AddDescription());
       case RouteManager.addOffer:
         return MaterialPageRoute(builder: (context)=>AddOffer());
       case RouteManager.offerMaterialScreen:
